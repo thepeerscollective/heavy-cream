@@ -7,7 +7,7 @@ import { useHC } from '@/lib/state';
 /* ---------- 7 · bite to scroll ---------- */
 // bites go from the right horn to the left one. the last bite takes what's left.
 const BITES = [
-  [96, 30, 15], [99, 55, 14], [84, 14, 14], [80, 58, 16], [66, 30, 18], [55, 66, 18], [46, 20, 19], [36, 52, 21], [22, 30, 22], [12, 62, 22], [4, 30, 22],
+  [94, 34, 22], [74, 52, 25], [54, 30, 27], [32, 56, 28], [10, 36, 30],
 ].map(([x, y, r]) => `radial-gradient(circle at ${x}% ${y}%, transparent 0 ${r}%, #000 ${r + 0.3}%)`);
 export function BiteCroissant() {
   const { ding, addCrumbs } = useHC();
