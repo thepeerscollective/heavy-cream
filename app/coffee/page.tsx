@@ -19,8 +19,7 @@ function Bean({ b }: { b: (typeof BEANS)[number] }) {
 export default function Coffee() {
   return (
     <div className="wrap page">
-      <p className="script">espresso o’clock</p>
-      <h1 className="headline">Espresso. Milk. Attitude.</h1>
+      <h1 className="headline">We’ll spell your name wrong.</h1>
       <div className="coffee-grid big" style={{ marginTop: 50 }}><MoodDial /><WrongName /></div>
       <section className="menu-sec">
         <h2 className="headline-m">Take some home.</h2>

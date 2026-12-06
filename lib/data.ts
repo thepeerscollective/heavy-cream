@@ -4,6 +4,7 @@ export const img = (n: string) => `${BASE}/img/${n}.webp`;
 export const ADDRESS = '12 kingsland road, london e8';
 export const OPEN = 7 * 60; // 07:00
 export const CLOSE = 18 * 60; // 18:00
+export const PREORDER_CUT = 21 * 60; // pre-orders for tomorrow close at 21:00
 export const HALF_PRICE = 15 * 60; // after 15:00 day-old goes half price
 
 export type Kind = 'pastry' | 'bread' | 'slice' | 'drink' | 'cake' | 'merch' | 'beans';
@@ -87,15 +88,15 @@ export const LAST_BAKE = 15 * 60 + 30;
 export function fresh(item: Item, now: number) {
   if (item.soldOut) return { state: 'sold' as const, label: `sold out at ${item.soldOut}`, steam: 0 };
   if (item.bake == null) return { state: 'none' as const, label: '', steam: 0 };
-  if (item.bake < 0) return { state: 'old' as const, label: 'yesterday’s · half price', steam: 0 };
+  if (item.bake < 0) return { state: 'old' as const, label: 'yesterday’s, half price', steam: 0 };
   const first = OPEN + item.bake;
   if (now < first) return { state: 'soon' as const, label: `first tray at ${hm(first)}`, steam: 0 };
   const every = item.every ?? 600;
   let last = first + Math.floor((Math.min(now, LAST_BAKE) - first) / every) * every;
   if (last > now) last -= every;
   const mins = now - last;
-  if (now >= HALF_PRICE && last < 13 * 60) return { state: 'old' as const, label: `this morning’s · half price`, steam: 0 };
-  return { state: 'fresh' as const, label: mins < 1 ? 'out of the oven just now' : `out ${mins} min ago`, steam: mins < 15 ? 3 : mins < 45 ? 2 : 1, mins };
+  if (now >= HALF_PRICE && last < 13 * 60) return { state: 'old' as const, label: `this morning’s, half price`, steam: 0 };
+  return { state: 'fresh' as const, label: mins < 1 ? 'out of the oven just now' : mins < 60 ? `out ${mins} min ago` : mins < 120 ? 'out an hour ago' : `out ${Math.floor(mins / 60)} hours ago`, steam: mins < 15 ? 3 : mins < 45 ? 2 : 1, mins };
 }
 
 /** the cup gets your name wrong. a little worse every time. */

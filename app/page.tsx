@@ -26,7 +26,7 @@ export default function Home() {
       ) : (
         <section className="hero">
           {peek && (
-            <p className="peek mono">peeking at 10:24 · <button onClick={() => setPeek(false)} className="cherry" style={{ textDecoration: 'underline' }}>back to night</button></p>
+            <p className="peek mono">peeking at 10:24. <button onClick={() => setPeek(false)} className="cherry" style={{ textDecoration: 'underline' }}>back to night</button></p>
           )}
           <div className="wrap hero-in">
             <p className="script">baked loud, daily</p>
@@ -40,14 +40,14 @@ export default function Home() {
               <Link href="/menu/" className="btn fill">pre-order for tomorrow</Link>
               <a href="#tray" className="btn">today’s tray</a>
             </div>
-            <p className="mono hours-line">open 7:00–18:00 · {mode === 'sunrise' ? 'ovens warming up' : 'ovens on'}</p>
+            <p className="mono hours-line">open 7:00–18:00, {mode === 'sunrise' ? 'ovens warming up' : 'ovens on'}</p>
           </div>
         </section>
       )}
 
-      <section className="wrap tray" id="tray">
+      <section className="wrap tray on-tray" id="tray">
         <div className="sec-head">
-          <h2 className="headline-m">Fresh. Warm. Gone.</h2>
+          <h2 className="headline-m">Out at 7, gone by 11.</h2>
           <p className="body">every tray tells you when it left the oven. after 3pm the leftovers go half price on their own.</p>
         </div>
         <div className="tray-grid">{TRAY.map((i) => <FreshCard key={i.id} item={i} />)}</div>
@@ -64,14 +64,12 @@ export default function Home() {
       </section>
 
       <section className="wrap coffee">
-        <p className="script">espresso o’clock</p>
-        <h2 className="headline-m">Espresso. Milk. Attitude.</h2>
+        <h2 className="headline-m">We’ll spell your name wrong.</h2>
         <div className="coffee-grid"><WrongName /><MoodDial /></div>
       </section>
 
       <section className="wrap boxsec">
         <div>
-          <p className="script">everything goes in</p>
           <h2 className="headline-m">The pink box.</h2>
           <p className="body" style={{ marginTop: 18 }}>add anything and it drops in. the 13th pastry joins free, that’s a baker’s dozen. at checkout the string ties itself.</p>
           <img src={img('box-open')} alt="an open pink pastry box full of croissants and buns" className="cutout boximg" loading="lazy" />
@@ -81,7 +79,7 @@ export default function Home() {
 
       <section className="wrap film">
         <img src={img('film-tee')} alt="a baker from behind in a white tee with a metal-style heavy cream logo" loading="lazy" />
-        <div className="film-cap"><span className="mono cherry">the tee · £30 · cherry on white</span><Link href="/about/#merch" className="cherry">shop merch →</Link></div>
+        <div className="film-cap"><span className="mono cherry">the tee, £30, cherry on white</span><Link href="/about/#merch" className="cherry">shop merch →</Link></div>
       </section>
     </>
   );

@@ -16,8 +16,7 @@ export default function Menu() {
   const sections = [['pastries', PASTRIES], ['bread + bagels', BREAD], ['cake by the slice', SLICES]] as const;
   return (
     <div className="wrap page">
-      <p className="script">today’s tray</p>
-      <h1 className="headline">Pastry. Bread. Coffee.</h1>
+      <h1 className="headline">Today’s tray.</h1>
       <p className="body" style={{ marginTop: 18 }}>everything on here was baked this morning in the back. the minutes are real, the steam is honest.{mode === 'closed' ? ' we’re closed now, so everything you add is for tomorrow.' : ''}</p>
       <div className="chips" role="radiogroup" aria-label="filter" style={{ margin: '34px 0 10px' }}>
         {([['all', 'all'], ['fresh', 'fresh now'], ['half', 'half price']] as const).map(([k, l]) => (

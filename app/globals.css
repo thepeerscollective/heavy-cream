@@ -77,3 +77,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .flyer { position: fixed; width: 100px; height: 100px; object-fit: contain; z-index: 95; pointer-events: none; }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; } }
+/* language switch */
+html.tr body { visibility: hidden; }
+.lang { display: inline-flex; gap: 4px; align-items: center; font: 500 13px var(--f-mono, monospace); color: var(--cherry); }
+.lang button { color: inherit; opacity: .45; padding: 4px 2px; background: none; border: 0; font: inherit; cursor: pointer; }
+.lang button[aria-pressed='true'] { opacity: 1; text-decoration: underline; text-underline-offset: 3px; }

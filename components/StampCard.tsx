@@ -7,7 +7,7 @@ export default function StampCard({ small = false }: { small?: boolean }) {
   return (
     <div className={`stamp-card ${small ? 'small' : ''}`} role="img" aria-label={`loyalty card, ${n} of 9 stamps${n >= 9 ? ', free coffee unlocked' : ''}`}>
       <p className="metal-s">HEAVY CREAM</p>
-      <p className="mono">loyalty card · 9 stamps = free coffee</p>
+      <p className="mono">loyalty card: 9 stamps = free coffee</p>
       <div className="stamps">
         {Array.from({ length: 9 }).map((_, i) => (
           <span key={i} className={i < n ? 'on' : ''} style={{ ['--i' as string]: i }}>

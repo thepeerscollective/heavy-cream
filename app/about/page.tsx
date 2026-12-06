@@ -3,7 +3,7 @@ import { useRef } from 'react';
 import { MERCH, img, money, ADDRESS, hm, CLOSE } from '@/lib/data';
 import { useHC } from '@/lib/state';
 
-const CREW = [['crew-mo', 'mo', 'head baker · metal playlist'], ['crew-jas', 'jas', 'pastry · writes on cakes'], ['crew-lou', 'lou', 'coffee · spells names wrong']];
+const CREW = [['crew-mo', 'mo', 'head baker, metal playlist'], ['crew-jas', 'jas', 'pastry, writes on cakes'], ['crew-lou', 'lou', 'coffee, spells names wrong']];
 
 function Merch({ m }: { m: (typeof MERCH)[number] }) {
   const { add } = useHC(); const ref = useRef<HTMLDivElement>(null);
@@ -20,19 +20,19 @@ function Merch({ m }: { m: (typeof MERCH)[number] }) {
 export default function About() {
   const { mode, toast, peek } = useHC();
   const copy = async () => { try { await navigator.clipboard.writeText(ADDRESS); toast('copied, see you there'); } catch { toast(ADDRESS); } };
-  const status = mode === 'open' && !peek ? `open · ovens on till ${hm(CLOSE)}` : mode === 'sunrise' ? 'warming up · open at 7:00' : 'closed · back at 7:00';
+  const status = mode === 'open' && !peek ? `open, ovens on till ${hm(CLOSE)}` : mode === 'sunrise' ? 'warming up, open at 7:00' : 'closed, back at 7:00';
   return (
     <div className="page">
       <section className="wrap about-hero">
         <div>
           <p className="script">since 4am, every day</p>
-          <h1 className="headline-m">Pink outside. Loud inside.</h1>
+          <h1 className="headline-m">Pink at the front, metal in the back.</h1>
           <p className="body" style={{ marginTop: 22 }}>heavy cream started in a dalston kitchen with one deck oven, a playlist that’s mostly metal, and a rule: nothing leaves the back unless we’d eat it right now. the pink is for you. the black tees are for us.</p>
         </div>
         <img src={img('about-baker-4am')} alt="a baker shaping dough at 4am, flour in the air" className="about-photo" />
       </section>
       <section className="wrap crew">
-        <p className="script">the crew</p>
+        <h2 className="headline-m">The crew.</h2>
         <div className="crew-grid">
           {CREW.map(([f, n, r], i) => (
             <figure key={n} className="polaroid" style={{ ['--r' as string]: `${[-2, 2, -1.5][i]}deg` }}>
@@ -51,9 +51,9 @@ export default function About() {
           <h2 className="headline-m">Find us.</h2>
           <p className="status mono"><i className="dot" aria-hidden />{status}</p>
           <p className="title">12 kingsland road<br />london e8</p>
-          <p className="body" style={{ marginTop: 14 }}>dalston junction (overground), 3 min · buses 67, 149, 242 · bike rack outside. step-free entrance, one accessible toilet.</p>
+          <p className="body" style={{ marginTop: 14 }}>dalston junction (overground), 3 min. buses 67, 149, 242. bike rack outside. step-free entrance, one accessible toilet.</p>
           <dl className="hours">
-            {[['mon–fri', '7:00–18:00'], ['sat', '8:00–18:00'], ['sun', '8:00–16:00'], ['cake pick-up', '10:00–16:00']].map(([d, t]) => <div key={d}><dt className="title-s cherry">{d}</dt><dd className="mono">{t}</dd></div>)}
+            {[['mon–sun', '7:00–18:00'], ['cake pick-up', '10:00–16:00']].map(([d, t]) => <div key={d}><dt className="title-s cherry">{d}</dt><dd className="mono">{t}</dd></div>)}
           </dl>
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 24 }}>
             <a className="btn fill" href="https://www.openstreetmap.org/?mlat=51.5409&mlon=-0.0754#map=17/51.5409/-0.0754" target="_blank" rel="noreferrer">directions ↗</a>

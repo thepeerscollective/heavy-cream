@@ -12,7 +12,6 @@ export default function Cakes() {
         <CakeBuilder />
       </div>
       <section className="wrap wall">
-        <p className="script">things people wrote</p>
         <h2 className="headline-m">The cake wall.</h2>
         <div className="wall-grid">
           {WALL.map(([f, t]) => (

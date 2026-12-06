@@ -6,7 +6,7 @@ const S = [
   ['cookies', 'no tracking, no analytics, so no banner.'],
   ['accessibility', 'everything works with a keyboard. the bite, the crumbs, the piping and the steam are decoration, the same information is always in plain text too. motion is switched off if your device asks for reduced motion. sounds are off unless you turn on dings. found something that doesn’t work? hello@heavycream.example.'],
   ['allergens', 'a real allergen sheet would sit at the counter. our kitchen handles gluten, nuts, sesame, eggs and milk, so nothing is free from traces.'],
-  ['credits', 'design + build · karina beers, the peers collective. photos · ai generated for the concept. type · cherry bomb one, fraunces, yellowtail, metal mania, permanent marker, instrument sans, dm mono (all open source).'],
+  ['credits', 'design and build: karina beers, the peers collective. photos: ai generated for the concept. type: cherry bomb one, fraunces, yellowtail, metal mania, permanent marker, instrument sans, dm mono (all open source).'],
 ];
 export default function Legal() {
   return (

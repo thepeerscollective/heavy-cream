@@ -21,7 +21,7 @@ export default function BoxDrawer() {
     ? Array.from({ length: 4 }, (_, i) => `today ${hm(Math.ceil((now + 30) / 30) * 30 + i * 30)}`)
     : ['tomorrow 7:00', 'tomorrow 7:30', 'tomorrow 8:00', 'tomorrow 8:30'];
 
-  useEffect(() => { if (open) { setName((n) => n || cupName); setSlot((s) => s || slots[0]); } }, [open]); // eslint-disable-line
+  useEffect(() => { if (open) { setName((n) => n || cupName); setSlot((s) => (slots.includes(s) ? s : '')); } }, [open]); // eslint-disable-line
   useEffect(() => {
     if (!open) return;
     const prev = document.activeElement as HTMLElement | null;
@@ -42,6 +42,7 @@ export default function BoxDrawer() {
   const tie = () => {
     const e: Record<string, string> = {};
     if (!count) e.box = 'the box is empty. go get something.';
+    if (!slot) e.slot = 'pick a time';
     if (!name.trim()) e.name = 'a name for the box';
     if (phone.replace(/\D/g, '').length < 8) e.phone = 'we text you when it’s ready';
     setErr(e); if (Object.keys(e).length) return;
@@ -76,7 +77,7 @@ export default function BoxDrawer() {
                     <button onClick={() => setQty(l.key, l.qty - 1)} aria-label={`one less ${l.name}`}>–</button>
                     <span className="q">{l.qty}</span>
                     <button onClick={() => setQty(l.key, l.qty + 1)} aria-label={`one more ${l.name}`}>+</button>
-                    <span className="nm">{l.name}{l.note ? <em> · {l.note}</em> : null}</span>
+                    <span className="nm">{l.name}{l.note ? <em>, {l.note}</em> : null}</span>
                     <span className="pr mono">{money(l.price * l.qty)}</span>
                   </li>
                 ))}
@@ -87,7 +88,7 @@ export default function BoxDrawer() {
               <div className="dozen">
                 <div className="bar"><span style={{ width: `${((pastries % 13) / 12) * 100}%` }} /></div>
                 <p className="mono cherry">
-                  {free > 0 ? `baker’s dozen! ${Math.floor(pastries / 13)} pastr${pastries >= 26 ? 'ies' : 'y'} on us · −${money(free)}` : `${pastries} pastr${pastries === 1 ? 'y' : 'ies'} · add ${toDozen} more and the 13th is on us`}
+                  {free > 0 ? `baker’s dozen! ${Math.floor(pastries / 13)} pastr${pastries >= 26 ? 'ies' : 'y'} on us, −${money(free)}` : `${pastries} pastr${pastries === 1 ? 'y' : 'ies'}, add ${toDozen} more and the 13th is on us`}
                 </p>
               </div>
             )}
@@ -97,20 +98,21 @@ export default function BoxDrawer() {
               <div className="chips" role="radiogroup" aria-label="pick-up time">
                 {slots.map((s) => <button key={s} role="radio" aria-checked={slot === s} className="chip" onClick={() => setSlot(s)}>{s}</button>)}
               </div>
+              {err.slot && <span className="err">{err.slot}</span>}
             </fieldset>
             <div className="grid2">
               <label className="field"><span>name on the box</span><input value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" aria-invalid={!!err.name} />{err.name && <span className="err">{err.name}</span>}</label>
               <label className="field"><span>phone</span><input value={phone} onChange={(e) => setPhone(e.target.value)} type="tel" autoComplete="tel" aria-invalid={!!err.phone} />{err.phone && <span className="err">{err.phone}</span>}</label>
             </div>
-            <div className="pay-embed mono">payment provider sits here · card · apple pay · demo, nothing is charged</div>
-            <button className="btn fill block" onClick={tie} aria-disabled={stage === 'tying'}>{stage === 'tying' ? 'tying the string…' : `tie the box · ${money(total)}`}</button>
+            <div className="pay-embed mono">payment provider sits here: card, apple pay. demo, nothing is charged</div>
+            <button className="btn fill block" onClick={tie} aria-disabled={stage === 'tying'}>{stage === 'tying' ? 'tying the string…' : `tie the box, ${money(total)}`}</button>
           </>
         ) : (
           <div className="box-done">
             <p className="script">tied with a bow</p>
             <h2 id="box-title" tabIndex={-1} className="headline-m">See you {done?.slot.replace('today ', 'at ').replace('tomorrow ', 'tomorrow, ')}.</h2>
             <img src={img('box-closed')} alt="your pink box, tied with a bow" className="cutout" style={{ width: '80%', margin: '20px auto' }} />
-            <p className="mono cherry">box #{done?.no} · name on it: {done?.name}</p>
+            <p className="mono cherry">box #{done?.no}, name on it: {done?.name}</p>
             <StampCard small />
             <button className="btn block" style={{ marginTop: 18 }} onClick={() => { setOpen(false); }}>back to the tray</button>
           </div>
