@@ -44,7 +44,7 @@ html[data-mode='sunrise'] .hero { background: linear-gradient(#ffd3bd, var(--pin
 .hours-line { color: var(--cherry); text-align: left; margin-top: 14px; }
 .peek { background: var(--night); color: var(--night-pink); text-align: center; padding: 10px; margin: 0; }
 .peek button { color: var(--night-pink) !important; }
-@media (max-width: 1000px) { .bite-note { left: 0; top: auto; bottom: -10px; font-size: 30px; } .fresh-chip { position: relative; top: auto; right: auto; margin-top: 26px; } }
+@media (max-width: 1000px) { .bite-note { left: -2%; top: 0; bottom: auto; font-size: 30px; } .fresh-chip { position: relative; top: auto; right: auto; margin-top: 26px; } }
 
 /* steam */
 .steam { display: inline-flex; gap: 9px; pointer-events: none; }
@@ -252,7 +252,7 @@ html[data-mode='sunrise'] .hero { background: linear-gradient(#ffd3bd, var(--pin
 .legal .qa:first-of-type { margin-top: 30px; }
 .nf { padding-top: 90px; min-height: 60vh; }
 
-@media (max-width: 620px) { .bite-wrap { margin-top: 6px; width: min(80vw, calc((100svh - 430px) * 1.62)); } .hero .fresh-chip { position: absolute; right: 0; top: 46%; margin: 0; font-size: 10px; z-index: 4; } .hero-in { position: relative; } .hero .bite-note { position: absolute; left: -4px; bottom: 6px; top: auto; font-size: 24px; } .hero-words { font-size: 46px; } .night .headline { font-size: 48px; } .sleeper { width: min(80vw, calc((100svh - 470px) * 1.64)); } .night-cta .btn, .hero-cta .btn { padding: 11px 12px; font-size: 12px; letter-spacing: .02em; white-space: nowrap; } .night-cta, .hero-cta { gap: 8px; flex-wrap: nowrap; } }
+@media (max-width: 620px) { .bite-wrap { margin-top: 6px; width: min(80vw, calc((100svh - 430px) * 1.62)); } .hero .fresh-chip { position: absolute; right: 0; top: 46%; margin: 0; font-size: 10px; z-index: 4; } .hero-in { position: relative; } .hero .bite-note { position: absolute; left: -4px; top: -2px; bottom: auto; font-size: 24px; } .hero-words { font-size: 46px; } .night .headline { font-size: 48px; } .sleeper { width: min(80vw, calc((100svh - 470px) * 1.64)); } .night-cta .btn, .hero-cta .btn { padding: 11px 12px; font-size: 12px; letter-spacing: .02em; white-space: nowrap; } .night-cta, .hero-cta { gap: 8px; flex-wrap: nowrap; } }
 
 .tint { position: absolute; inset: 0; mix-blend-mode: color; opacity: .78; -webkit-mask-size: contain; mask-size: contain; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: center; mask-position: center; pointer-events: none; transition: background 0.4s; }
 
@@ -274,3 +274,5 @@ html[data-mode='sunrise'] .hero { background: linear-gradient(#ffd3bd, var(--pin
 /* the map has a drawn street fallback, so it's never an empty box */
 .map { background: var(--pink-deep) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 330'%3E%3Cg fill='none' stroke='%23fff4ea' stroke-linecap='round'%3E%3Cpath d='M200 -10 L205 340' stroke-width='22'/%3E%3Cpath d='M-10 120 L410 140' stroke-width='12'/%3E%3Cpath d='M-10 250 L410 230' stroke-width='12'/%3E%3Cpath d='M80 -10 L60 340' stroke-width='7'/%3E%3Cpath d='M320 -10 L340 340' stroke-width='7'/%3E%3C/g%3E%3Ctext x='214' y='60' font-family='monospace' font-size='11' fill='%23a10e1a' transform='rotate(90 214 60)'%3Ekingsland road%3C/text%3E%3Ctext x='20' y='112' font-family='monospace' font-size='10' fill='%23a10e1a'%3Edalston junction%3C/text%3E%3C/svg%3E") center / cover; }
 @media (max-width: 420px) { .brand .mono { font-size: 9px; white-space: nowrap; } .header .lang { font-size: 12px; } }
+@media (min-width: 621px) and (max-width: 1000px) { .bite-wrap { width: min(76vw, 500px, calc((100svh - 560px) * 1.62)); } }
+@media (min-width: 621px) and (max-width: 1000px) { .bite-note { left: -38%; top: 2%; } }
